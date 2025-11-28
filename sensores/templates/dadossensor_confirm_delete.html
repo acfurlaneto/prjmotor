@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar exclusao dos dados do sensor{% endblock %}
+
+{% block content %}
+    <h2>Tem certeza que deseja excluir os dados do sensor "{{ object }}"?</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Confirmar exclusão</button>
+        <a href="{% url 'dadossensor_list' %}">Cancelar</a>
+    </form>
+{% endblock %}

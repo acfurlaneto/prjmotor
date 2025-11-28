@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Sensores{% endblock %}
+
+{% block content %}
+    <a href="{% url 'sensor_create' %}">Cadastrar Novo Sensor</a>
+   
+    {% for sensor in object_list %}
+       <ul>
+        <li> Tipo: {{sensor.Tipo}}</li>
+        <li> Nome: {{sensor.Nome}}</li>
+        <li> 
+             <a href="{% url 'sensor_update' sensor.pk %}">Editar</a> | 
+             <a href="{% url 'sensor_delete' sensor.pk %}">Excluir</a>
+        </li>
+        </ul>
+    {% endfor %}
+{% endblock %} 

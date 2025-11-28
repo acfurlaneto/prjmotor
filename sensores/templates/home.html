@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Sistema de Controle de Motores{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1>Sistema de Controle de Motores</h1>
+    <p>Bem-vindo ao Sistema de Monitoramento de Motores e Sensores</p>
+</div>
+
+<div class="cards-grid">
+    <div class="card">
+        <div class="card-icon">⚙</div>
+        <h5 class="card-title">Motores</h5>
+        <p class="card-text">Gerenciar motores do sistema</p>
+        <a href="{% url 'motor_list' %}">Ver Motores</a>
+    </div>
+    
+    <div class="card">
+        <div class="card-icon">🔍</div>
+        <h5 class="card-title">Sensores</h5>
+        <p class="card-text">Gerenciar sensores do sistema</p>
+        <a href="{% url 'sensor_list' %}">Ver Sensores</a>
+    </div>
+    
+    <div class="card">
+        <div class="card-icon">📈</div>
+        <h5 class="card-title">Dados dos Sensores</h5>
+        <p class="card-text">Visualizar dados coletados</p>
+        <a href="{% url 'dadossensor_list' %}">Ver Dados</a>
+    </div>
+    
+    <div class="card">
+        <div class="card-icon">📊</div>
+        <h5 class="card-title">Dashboard</h5>
+        <p class="card-text">Visualizar estatísticas</p>
+        <a href="{% url 'dashboard' %}">Ver Dashboard</a>
+    </div>
+</div>
+{% endblock %}

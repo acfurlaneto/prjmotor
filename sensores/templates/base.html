@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} {% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="{% static 'img/logo.png' %}" alt="Logo PRJMOTOR">
+            <span>MOTOSENSE</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="{% url 'dashboard' %}"><span class="icon">🏠</span>Home</a></li>
+            <li><a href="{% url 'motor_list' %}"><span class="icon">⚙️</span>Motores</a></li>
+            <li><a href="{% url 'sensor_list' %}"><span class="icon">📡</span>Sensores</a></li>
+            <li><a href="{% url 'sensormotor_list' %}"><span class="icon">🔗</span>Sensor/Motor</a></li>
+            <li><a href="{% url 'dadossensor_list' %}"><span class="icon">📊</span>Dados</a></li>
+            <li><a href="{% url 'profile' %}"><span class="icon">👤</span>Perfil</a></li>
+        </ul>
+        <form method="post" action="{% url 'logout' %}" style="margin-top: auto;">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn"><span class="icon">🚪</span>Sair</button>
+        </form>
+    </div>
+
+    <!-- Main content wrapper -->
+    <div class="main-wrapper">
+        <main>
+            {% block content %} {% endblock %}
+        </main>
+        <footer>
+        Produzido na Zona Norte de Araçatuba - SP
+        Direitos Reservados © MOTOSENSE 2024
+        </footer>
+    </div>
+</body>
+</html>

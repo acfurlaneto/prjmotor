@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Motores{% endblock %}
+
+{% block content %}
+   
+<a href="{% url 'motor_create' %}">Cadastrar Novo Motor</a>
+   
+    {% for motor in object_list %}
+       <ul>
+        <li> Modelo: {{motor.Modelo}}</li>
+        <li> Marca: {{motor.Marca}}</li>
+        <li> Descrição: {{motor.Descricao}}</li>
+        <li> Potência: {{motor.Potencia}}</li>
+        <li> 
+             <a href="{% url 'motor_update' motor.pk %}">Editar</a> | 
+             <a href="{% url 'motor_delete' motor.pk %}">Excluir</a>
+        </li>
+        </ul>
+    {% endfor %}
+{% endblock %}

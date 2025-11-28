@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar exclusão do Motor{% endblock %}
+
+{% block content %}
+    <h2>Tem certeza que deseja excluir o motor "{{ object.Modelo }}"?</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Confirmar</button>
+        <a href="{% url 'motor_list' %}">Cancelar</a>
+    </form>
+{% endblock %}
